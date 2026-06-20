@@ -23,7 +23,9 @@ def test_create_item_success():
     """3. POST correcto usando Override y limpieza manual explícita"""  
     
     # Ejecutar la acción
-    payload = {"name": "Teclado Mecánico", "price": 85.50}
+    payload = {"sku":"PROD1,
+    "name": "Teclado Mecánico", "price": 85.50
+    }
     response = client.post("/items/?token=super-secreto", json=payload)
     
     # Validar resultados
@@ -31,6 +33,15 @@ def test_create_item_success():
     assert response.json()["name"] == "Teclado Mecánico"
     assert len(FAKE_DB) == 1  # Accedemos directo a database.py
     
+def test_create_item_invalid_sku_length
+     payload= {
+        "sku": "ABC",
+        "name": "Teclado Mecanico",
+        "price": 85.50 
+     }
+     response= client.post("/items/?token=super-secreto", json=payload)
+
+     assert response.status_code==422
      
     FAKE_DB.clear()
 
